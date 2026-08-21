@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Firma DEM</title>
+  <style>
+    :root{
+      --dem-blue:#073f9b;
+      --dem-navy:#082565;
+      --panel:#f7f9fc;
+      --border:#dfe6f1;
+      --text:#0c2256;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      background:#eef2f7;
+      color:var(--text);
+    }
+    .page{
+      max-width:1180px;
+      margin:32px auto;
+      padding:0 18px 40px;
+    }
+    .controls{
+      display:grid;
+      grid-template-columns:1fr 1fr auto;
+      gap:12px;
+      align-items:end;
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:16px;
+      margin-bottom:18px;
+      box-shadow:0 8px 28px rgba(10,31,74,.08);
+    }
+    label{
+      display:block;
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      color:#5b6b86;
+    }
+    input{
+      width:100%;
+      margin-top:7px;
+      border:1px solid #cad4e2;
+      border-radius:10px;
+      padding:11px 12px;
+      font-size:15px;
+      color:#0a275f;
+      background:white;
+      outline:none;
+    }
+    input:focus{
+      border-color:#1c64d8;
+      box-shadow:0 0 0 3px rgba(28,100,216,.12);
+    }
+    button{
+      border:0;
+      border-radius:10px;
+      padding:11px 16px;
+      font-weight:700;
+      cursor:pointer;
+      background:var(--dem-blue);
+      color:#fff;
+      min-height:42px;
+    }
+    .hint{
+      margin:0 0 12px;
+      font-size:13px;
+      color:#61708a;
+    }
+    .signature-shell{
+      background:#fff;
+      border-radius:12px;
+      padding:0;
+      overflow:hidden;
+      box-shadow:0 12px 38px rgba(7,34,84,.12);
+    }
+    .signature{
+      position:relative;
+      width:100%;
+      aspect-ratio:16/9;
+      overflow:hidden;
+      background:#fff;
+      isolation:isolate;
+    }
+    .signature>img{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:contain;
+      z-index:1;
+      user-select:none;
+      -webkit-user-drag:none;
+    }
+    .editable-overlay{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      z-index:3;
+      pointer-events:none;
+    }
+    #sigName{
+      font-family:Arial,Helvetica,sans-serif;
+      font-size:42px;
+      font-weight:800;
+      letter-spacing:.2px;
+      fill:#082565;
+    }
+    #sigRole{
+      font-family:Arial,Helvetica,sans-serif;
+      font-size:27px;
+      font-weight:400;
+      letter-spacing:.1px;
+      fill:#1151c7;
+    }
+
+    /* Animazione 1: leggerissimo sweep tecnologico */
+    .signature::after{
+      content:"";
+      position:absolute;
+      z-index:4;
+      inset:-30% -45%;
+      pointer-events:none;
+      background:linear-gradient(
+        110deg,
+        transparent 42%,
+        rgba(255,255,255,0) 46%,
+        rgba(141,203,255,.18) 50%,
+        rgba(255,255,255,.28) 52%,
+        rgba(141,203,255,.10) 54%,
+        transparent 59%
+      );
+      transform:translateX(-55%);
+      animation:sweep 7s ease-in-out infinite;
+      mix-blend-mode:screen;
+    }
+
+    /* Animazione 2: bagliore sul terminale della linea verticale */
+    .pulse-dot{
+      position:absolute;
+      z-index:5;
+      left:27.45%;
+      top:55.25%;
+      width:7px;
+      height:7px;
+      transform:translate(-50%,-50%);
+      border-radius:50%;
+      background:#78c8ff;
+      box-shadow:0 0 0 0 rgba(72,172,255,.55);
+      animation:pulse 2.6s ease-out infinite;
+      pointer-events:none;
+    }
+
+    /* Animazione 3: sottolineatura ruolo viva ma discreta */
+    .role-line{
+      stroke:#1d5dd6;
+      stroke-width:3;
+      stroke-linecap:round;
+      stroke-dasharray:80 18;
+      animation:dash 3.8s linear infinite;
+    }
+
+    @keyframes sweep{
+      0%,18%{transform:translateX(-55%)}
+      55%,100%{transform:translateX(55%)}
+    }
+    @keyframes pulse{
+      0%{box-shadow:0 0 0 0 rgba(72,172,255,.48); opacity:.95}
+      65%{box-shadow:0 0 0 16px rgba(72,172,255,0); opacity:.85}
+      100%{box-shadow:0 0 0 0 rgba(72,172,255,0); opacity:.95}
+    }
+    @keyframes dash{
+      to{stroke-dashoffset:-98}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .signature::after,.pulse-dot,.role-line{animation:none!important}
+    }
+    @media (max-width:760px){
+      .page{margin-top:16px;padding:0 10px 24px}
+      .controls{grid-template-columns:1fr}
+      button{width:100%}
+      .signature-shell{border-radius:8px}
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="controls" aria-label="Personalizzazione firma">
+      <label>
+        Nome e cognome
+        <input id="nameInput" value="LORENZO FABBRI" maxlength="34" autocomplete="off">
+      </label>
+      <label>
+        Ruolo
+        <input id="roleInput" value="DIRETTORE AMMINISTRATIVO" maxlength="42" autocomplete="off">
+      </label>
+      <button id="resetBtn" type="button">Ripristina</button>
+    </section>
+
+    <p class="hint">Sono modificabili soltanto nome e ruolo. Tutto il resto resta identico.</p>
+
+    <section class="signature-shell">
+      <div class="signature" id="signaturePreview">
+        <img src="signature-base.png" alt="Firma aziendale DEM Supermercati">
+        <svg class="editable-overlay" viewBox="0 0 1536 864" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <text id="sigName" x="468" y="125">LORENZO FABBRI</text>
+          <text id="sigRole" x="468" y="163">DIRETTORE AMMINISTRATIVO</text>
+          <line class="role-line" x1="468" y1="176" x2="625" y2="176"></line>
+        </svg>
+        <span class="pulse-dot" aria-hidden="true"></span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const defaults = {
+      name: "LORENZO FABBRI",
+      role: "DIRETTORE AMMINISTRATIVO"
+    };
+
+    const nameInput = document.getElementById("nameInput");
+    const roleInput = document.getElementById("roleInput");
+    const sigName = document.getElementById("sigName");
+    const sigRole = document.getElementById("sigRole");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function fitText(el, text, maxWidth, startSize, minSize) {
+      el.textContent = text.trim().toUpperCase() || " ";
+      let size = startSize;
+      el.setAttribute("font-size", size);
+      while (el.getComputedTextLength() > maxWidth && size > minSize) {
+        size -= 1;
+        el.setAttribute("font-size", size);
+      }
+    }
+
+    function updateSignature() {
+      fitText(sigName, nameInput.value, 470, 42, 25);
+      fitText(sigRole, roleInput.value, 470, 27, 18);
+
+      const params = new URLSearchParams();
+      if (nameInput.value.trim() !== defaults.name) params.set("name", nameInput.value.trim());
+      if (roleInput.value.trim() !== defaults.role) params.set("role", roleInput.value.trim());
+      const query = params.toString();
+      history.replaceState(null, "", query ? `${location.pathname}?${query}` : location.pathname);
+    }
+
+    function loadFromUrl() {
+      const params = new URLSearchParams(location.search);
+      nameInput.value = params.get("name") || defaults.name;
+      roleInput.value = params.get("role") || defaults.role;
+      updateSignature();
+    }
+
+    nameInput.addEventListener("input", updateSignature);
+    roleInput.addEventListener("input", updateSignature);
+    resetBtn.addEventListener("click", () => {
+      nameInput.value = defaults.name;
+      roleInput.value = defaults.role;
+      updateSignature();
+    });
+
+    loadFromUrl();
+  </script>
+</body>
+</html>
